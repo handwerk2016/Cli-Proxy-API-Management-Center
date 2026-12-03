@@ -29,6 +29,7 @@ import {
 } from './pluginsView';
 import type { PluginRowUpdate } from './components/PluginRow';
 import type { StoreRowAction } from './components/StorePluginRow';
+import { SignalTitle } from '@/components/ui/SignalTitle';
 import styles from './PluginsPage.module.scss';
 
 export function PluginsPage() {
@@ -172,7 +173,7 @@ export function PluginsPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1 className={styles.title}>{t('plugin_management.title')}</h1>
+        <h1 className={styles.title}><SignalTitle title={t('plugin_management.title')} /></h1>
       </header>
 
       {data || !pluginsEnabled || restartNames.length > 0 ? (

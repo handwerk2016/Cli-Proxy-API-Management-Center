@@ -1,12 +1,13 @@
+@use '../styles/mixins' as *;
+
 .container {
   width: 100%;
 }
 
 .pageTitle {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0 0 $spacing-xl 0;
+  @include hifi-page-title;
+  margin-bottom: $spacing-xl;
+  @include hifi-page-header;
 }
 
 .content {
@@ -32,9 +33,7 @@
 .aboutLogo {
   width: 108px;
   height: 108px;
-  border-radius: 26px;
   object-fit: cover;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
 
 .aboutTitle {

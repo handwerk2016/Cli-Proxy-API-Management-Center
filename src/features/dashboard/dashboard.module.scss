@@ -59,7 +59,7 @@
 .panelTitle {
   margin: 0;
   color: var(--text-primary);
-  font-family: 'Rhithmic Sans', 'Space Grotesk', Arial, sans-serif;
+  font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: 0;
   overflow-wrap: anywhere;
@@ -69,10 +69,6 @@
   font-size: clamp(36px, 5.2vw, 80px);
   line-height: 1;
   text-wrap: balance;
-}
-
-.signal {
-  color: var(--primary-color);
 }
 
 .heroMeta {

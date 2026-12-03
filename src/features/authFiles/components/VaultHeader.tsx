@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { IconRefreshCw, IconUpload } from '@/components/ui/icons';
 import { useRevealGroup } from '@/hooks/motion';
+import { SignalTitle } from '@/components/ui/SignalTitle';
 import styles from './VaultHeader.module.scss';
 
 export type VaultHeaderProps = {
@@ -51,7 +52,7 @@ export function VaultHeader(props: VaultHeaderProps) {
     <header className={styles.header} ref={revealRef}>
       <div className={styles.copy}>
         <h1 className={styles.title} data-reveal>
-          {t('auth_files.title')}
+          <SignalTitle title={t('auth_files.title')} />
         </h1>
         <p className={styles.meta} data-reveal>
           <span className={styles.metaTotal}>

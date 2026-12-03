@@ -4,6 +4,69 @@
 
 @use './variables.scss' as *;
 
+@mixin hifi-page-title {
+  margin: 0;
+  color: var(--text-primary);
+  font: 400 clamp(28px, 3.6vw, 48px) / 1.12 var(--font-display);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+@mixin hifi-page-header {
+  padding-block: 16px 20px;
+  border-block: 1px solid var(--border-color);
+}
+
+@mixin hifi-header-action($variant) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  font: 700 12px/1.4 $font-mono;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--dur-hover) var(--ease-out-strong),
+    background-color var(--dur-hover) var(--ease-out-strong);
+
+  @if $variant == primary {
+    border-color: var(--primary-solid);
+    background: var(--primary-solid);
+    color: var(--primary-contrast);
+
+    &:hover:not(:disabled) {
+      background: var(--primary-solid-hover);
+    }
+  } @else {
+    background: transparent;
+    color: var(--text-primary);
+
+    &:hover:not(:disabled) {
+      background: var(--text-primary);
+      color: var(--bg-secondary);
+      border-color: var(--text-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 // 响应式断点
 @mixin mobile {
   @media (max-width: #{$breakpoint-mobile}) {

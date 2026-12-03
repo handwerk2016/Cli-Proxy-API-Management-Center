@@ -3,6 +3,7 @@
 /* 页头：与认证文件页同语汇（紧排标题 / ▍mono 遥测 / 文字次按钮 / 墨色药丸主按钮） */
 
 .header {
+  @include hifi-page-header;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -18,12 +19,7 @@
 }
 
 .title {
-  margin: 0;
-  font-size: clamp(26px, 3.2vw, 30px);
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  @include hifi-page-title;
 }
 
 .meta {
@@ -41,7 +37,7 @@
 
   &::before {
     content: '▍';
-    color: var(--viz-success);
+    color: var(--primary-color);
     font-size: 13px;
     line-height: 1;
     align-self: center;
@@ -64,86 +60,19 @@
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
 }
 
 .primaryAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border: 0;
-  cursor: pointer;
-  background: var(--primary-solid);
-  color: var(--primary-contrast);
-  border-radius: $radius-full;
-  padding: 10px 18px;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  transition:
-    transform var(--dur-press) var(--ease-out-strong),
-    background-color var(--dur-hover) var(--ease-out-strong),
-    box-shadow var(--dur-hover) var(--ease-out-strong);
-
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.55;
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.97);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-  }
+  @include hifi-header-action(primary);
 }
 
 .ghostAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 0;
-  cursor: pointer;
-  background: none;
-  color: var(--text-secondary);
-  border-radius: $radius-full;
-  padding: 10px 14px;
-  font-size: 13px;
-  font-weight: 550;
-  line-height: 1;
-  transition:
-    color var(--dur-hover) var(--ease-out-strong),
-    transform var(--dur-press) var(--ease-out-strong);
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.6;
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.97);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .primaryAction:hover:not(:disabled) {
-    background: var(--primary-solid-hover);
-    box-shadow: 0 10px 22px color-mix(in srgb, var(--primary-solid) 20%, transparent);
-  }
-
-  .ghostAction:hover:not(:disabled) {
-    color: var(--text-primary);
-  }
+  @include hifi-header-action(outline);
 }
 
 .spinning {
@@ -164,16 +93,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .primaryAction,
-  .ghostAction {
-    transition: none;
-  }
-
-  .primaryAction:active:not(:disabled),
-  .ghostAction:active:not(:disabled) {
-    transform: none;
-  }
-
   .spinning {
     animation: none;
   }

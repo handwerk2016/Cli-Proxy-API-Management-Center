@@ -22,6 +22,7 @@
 // below carries the page's live state.
 
 .header {
+  @include hifi-page-header;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -29,12 +30,7 @@
 }
 
 .title {
-  margin: 0;
-  color: var(--text-primary);
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  @include hifi-page-title;
 }
 
 // ─── Summary line ───────────────────────────────────────

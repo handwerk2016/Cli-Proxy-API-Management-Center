@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { SignalTitle } from '@/components/ui/SignalTitle';
 import styles from './OAuthHeader.module.scss';
 
 export interface OAuthHeaderProps {
@@ -17,7 +18,7 @@ export function OAuthHeader({ providerCount, waitingCount, addedCount }: OAuthHe
   return (
     <header className={styles.header}>
       <h1 className={styles.title} data-reveal>
-        {t('nav.oauth', { defaultValue: 'OAuth' })}
+        <SignalTitle title={t('nav.oauth', { defaultValue: 'OAuth' })} />
       </h1>
       <p className={styles.meta} data-reveal>
         <span>{t('auth_login.meta_providers', { count: providerCount })}</span>

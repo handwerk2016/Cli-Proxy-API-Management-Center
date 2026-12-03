@@ -47,6 +47,7 @@ import { errorLogViewerReducer } from './model/errorLogViewer';
 import { shouldExitLogFullscreen } from './model/logFullscreen';
 import { useLogFilters } from './hooks/useLogFilters';
 import { isNearBottom, useLogScroller } from './hooks/useLogScroller';
+import { SignalTitle } from '@/components/ui/SignalTitle';
 import styles from './LogsPage.module.scss';
 
 const INITIAL_DISPLAY_LINES = INITIAL_VISIBLE_LINES;
@@ -398,7 +399,7 @@ export function LogsPage() {
   return (
     <div className={styles.container}>
       <header className={styles.pageHeader}>
-        <h1 className={styles.pageTitle}>{t('logs.title')}</h1>
+        <h1 className={styles.pageTitle}><SignalTitle title={t('logs.title')} /></h1>
         <div className={styles.tabBar} role="group" aria-label={t('logs.title')}>
           <button
             type="button"

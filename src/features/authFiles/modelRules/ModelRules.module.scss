@@ -57,6 +57,7 @@
 /* ---------- 头部 ---------- */
 
 .header {
+  @include hifi-page-header;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -97,12 +98,7 @@
 }
 
 .title {
-  margin: 0;
-  font-size: clamp(26px, 3.2vw, 30px);
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  @include hifi-page-title;
 }
 
 .meta {
@@ -208,7 +204,7 @@
 }
 
 .notice {
-  border-radius: 16px;
+  border-radius: 0;
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
   padding: clamp(16px, 2vw, 20px);
@@ -228,7 +224,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 8px;
-  border-radius: 16px;
+  border-radius: 0;
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
   max-height: calc(100vh - 120px);
@@ -251,7 +247,7 @@
   flex-shrink: 0;
   padding: 7px 9px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 0;
   background: none;
   cursor: pointer;
   text-align: left;
@@ -392,7 +388,7 @@
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 0;
   border: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent);
   background: var(--floating-surface, var(--bg-secondary));
   color: var(--text-tertiary);
@@ -571,7 +567,7 @@
   height: 34px;
   padding: 0 10px;
   border-color: transparent;
-  border-radius: 8px;
+  border-radius: 0;
   background: transparent;
   font-family: $font-mono;
   font-size: 12.5px;
@@ -623,7 +619,7 @@
   width: 28px;
   height: 28px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0;
   background: none;
   cursor: pointer;
   color: var(--text-quaternary);
@@ -654,7 +650,7 @@
   flex: 0 1 320px;
   height: 36px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: 0;
   border: 1px solid var(--border-color);
   background: var(--bg-secondary);
   color: var(--text-quaternary);

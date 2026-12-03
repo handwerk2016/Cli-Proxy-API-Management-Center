@@ -13,9 +13,9 @@
   gap: 12px;
   min-height: 66px;
   padding: 12px 14px 12px 12px;
-  border-radius: 14px;
+  border-radius: 0;
   border: 1px solid var(--border-color);
-  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+  background: var(--bg-primary);
   transition:
     transform var(--dur-press, 160ms) var(--ease-out-strong, ease-out),
     border-color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out),
@@ -49,7 +49,7 @@
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: 0;
   background: color-mix(in srgb, var(--bg-tertiary) 70%, transparent);
   color: var(--text-secondary);
   flex-shrink: 0;
@@ -88,7 +88,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 14px;
+    border-radius: 0;
   }
 
   &:focus {

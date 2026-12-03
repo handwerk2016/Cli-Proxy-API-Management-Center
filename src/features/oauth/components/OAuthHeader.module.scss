@@ -3,6 +3,7 @@
 /* 与额度页/凭证库头部同语汇：紧排标题 / ▍mono 遥测 meta 行。 */
 
 .header {
+  @include hifi-page-header;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -10,12 +11,7 @@
 }
 
 .title {
-  margin: 0;
-  font-size: clamp(26px, 3.2vw, 30px);
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  @include hifi-page-title;
 }
 
 .meta {
@@ -33,7 +29,7 @@
 
   &::before {
     content: '▍';
-    color: var(--viz-success);
+    color: var(--primary-color);
     font-size: 13px;
     line-height: 1;
     align-self: center;

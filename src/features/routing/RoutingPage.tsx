@@ -51,6 +51,7 @@ import { RoutingSaveBar } from './components/RoutingSaveBar';
 import { usePageTransitionLayer } from '@/components/common/PageTransitionLayer';
 import { TierLadder } from './components/TierLadder';
 import { WeightDialog } from './components/WeightDialog';
+import { SignalTitle } from '@/components/ui/SignalTitle';
 import styles from './RoutingPage.module.scss';
 
 // Cooldown chips count down coarsely; one shared timer for the whole board.
@@ -385,7 +386,7 @@ export function RoutingPage() {
     <div className={styles.page} ref={revealRef}>
       <header className={styles.header}>
         <h1 className={styles.title} data-reveal>
-          {t('routing.title')}
+          <SignalTitle title={t('routing.title')} />
         </h1>
       </header>
 

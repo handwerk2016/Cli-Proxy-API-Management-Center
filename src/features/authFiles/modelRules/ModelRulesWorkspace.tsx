@@ -9,6 +9,7 @@ import { FloatingSaveBar } from '@/features/config/components/FloatingSaveBar';
 import { useEdgeSwipeBack } from '@/hooks/useEdgeSwipeBack';
 import { useRevealGroup } from '@/hooks/motion';
 import type { ModelRulesKind, ModelRulesStatus } from './useModelRulesData';
+import { SignalTitle } from '@/components/ui/SignalTitle';
 import styles from './ModelRules.module.scss';
 
 export type SegmentOption<T extends string> = { value: T; label: string };
@@ -237,7 +238,7 @@ export function ModelRulesWorkspace({
         </button>
         <div className={styles.headRow} data-reveal>
           <div className={styles.copy}>
-            <h1 className={styles.title}>{title}</h1>
+            <h1 className={styles.title}><SignalTitle title={title} /></h1>
             <p className={styles.meta}>
               {meta.map((item, index) => (
                 <span key={item} className={styles.metaItem}>

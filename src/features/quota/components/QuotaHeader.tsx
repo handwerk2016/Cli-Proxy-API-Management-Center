@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { IconRefreshCw } from '@/components/ui/icons';
 import { useCountUp } from '@/hooks/motion';
+import { SignalTitle } from '@/components/ui/SignalTitle';
 import styles from './QuotaHeader.module.scss';
 
 export type QuotaHeaderProps = {
@@ -30,7 +31,7 @@ export function QuotaHeader(props: QuotaHeaderProps) {
     <header className={styles.header}>
       <div className={styles.copy}>
         <h1 className={styles.title} data-reveal>
-          {t('quota_management.title')}
+          <SignalTitle title={t('quota_management.title')} />
         </h1>
         <p className={styles.meta} data-reveal>
           <span className={styles.metaTotal}>

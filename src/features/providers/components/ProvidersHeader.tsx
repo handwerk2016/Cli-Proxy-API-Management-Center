@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { IconPlus, IconRefreshCw } from '@/components/ui/icons';
 import { useRevealGroup } from '@/hooks/motion';
+import { SignalTitle } from '@/components/ui/SignalTitle';
 import styles from './ProvidersHeader.module.scss';
 
 export interface ProvidersHeaderSummary {
@@ -45,7 +46,7 @@ export function ProvidersHeader({
     <header className={styles.header} ref={revealRef}>
       <div className={styles.copy}>
         <h1 className={styles.title} data-reveal>
-          {title}
+          <SignalTitle title={title} />
         </h1>
         {summary ? (
           <p className={styles.meta} data-reveal>

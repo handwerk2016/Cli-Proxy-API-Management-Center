@@ -17,6 +17,7 @@
 // 浅色主题（默认）：骨白羊皮纸
 :root {
   // 表面层级：侧栏 < 页面 < 卡片 < 浮层，逐层变亮
+  --font-display: 'Rhithmic Sans', 'Space Grotesk', Arial, sans-serif;
   --bg-secondary: #efece5; // 页面背景（纸面）
   --bg-primary: #fbfaf6; // 容器/卡片背景
   --bg-tertiary: #e9e6de; // hover/次级背景
@@ -190,7 +191,7 @@
   --bg-error-light: rgba(238, 106, 88, 0.14);
   --sidebar-bg: #020202;
   --floating-surface: #1a1a1a;
-  --floating-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+  --floating-shadow: none;
 
   --text-primary: #fff;
   --text-secondary: #b2b2b2;
@@ -203,13 +204,12 @@
   --border-primary: #444;
   --border-hover: #555;
 
-  // 文字/描边用提亮的普鲁士蓝；填充仍是深普鲁士蓝 + 白字
   --primary-color: #66b3ff;
-  --primary-hover: #7bbbe8;
-  --primary-active: #9ccbee;
-  --primary-solid: #1d5f8f;
-  --primary-solid-hover: #246ea4;
-  --primary-contrast: #f1f7fc;
+  --primary-hover: #8bc6ff;
+  --primary-active: var(--primary-color);
+  --primary-solid: var(--primary-color);
+  --primary-solid-hover: var(--primary-hover);
+  --primary-contrast: #191314;
 
   --success-color: #3fb67f;
   --quota-medium-color: #ffd862;
@@ -233,10 +233,9 @@
   --count-badge-bg: color-mix(in srgb, var(--primary-color) 18%, transparent);
   --count-badge-text: var(--primary-active);
 
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.35);
-  --shadow-lg: 0 10px 20px -4px rgb(0 0 0 / 0.4);
-
-  --radius-md: 8px;
+  --shadow: none;
+  --shadow-lg: none;
+  --radius-md: 0;
 
   // Workbench tokens (Home parity, deeper amber for dark)
   --primary-8: color-mix(in srgb, var(--primary-color) 8%, transparent);

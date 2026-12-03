@@ -20,21 +20,10 @@ import { Sparkline } from './components/Sparkline';
 import { ThroughputChart } from './components/ThroughputChart';
 import { useCountUp, useRevealGroup, useRevealOnScroll } from '@/hooks/motion';
 import { providerLabel, splitWindowMinutes, toneForSuccessRate, type MeterTone } from './utils';
+import { SignalTitle } from '@/components/ui/SignalTitle';
 import styles from './dashboard.module.scss';
 
 const DASH = '—';
-
-function SignalTitle({ title }: { title: string }) {
-  // Keep the translated text intact, including the original spacing and unspaced scripts.
-  const boundary = title.search(/\s/u);
-  const lead = boundary === -1 ? title : title.slice(0, boundary);
-  return (
-    <>
-      <span className={styles.signal}>{lead}</span>
-      {title.slice(lead.length)}
-    </>
-  );
-}
 
 /** 大数字：六位以内用千分位，再往上压缩，避免撑破排版 */
 const formatHeadline = (value: number): string =>

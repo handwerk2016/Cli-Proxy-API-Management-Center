@@ -24,7 +24,7 @@
 .sectionFeatured {
   padding: 16px;
   margin: -4px -4px 0;
-  border-radius: 16px;
+  border-radius: 0;
   border: 1px solid color-mix(in srgb, var(--amber-color) 22%, var(--border-color));
   background:
     radial-gradient(
@@ -79,7 +79,7 @@
   gap: 14px;
   min-width: 0;
   padding: 14px 14px 14px 16px;
-  border-radius: 14px;
+  border-radius: 0;
   border: 1px solid var(--border-color);
   background: var(--bg-primary);
   transition:
@@ -156,7 +156,7 @@
   height: 32px;
   padding: 0 16px;
   border: 0;
-  border-radius: $radius-full;
+  border-radius: 0;
   background: var(--primary-solid);
   color: var(--primary-contrast);
   font-size: 13px;
@@ -181,7 +181,7 @@
   align-items: center;
   gap: 4px;
   padding: 2px 4px;
-  border-radius: 6px;
+  border-radius: 0;
   font-size: 12px;
   font-weight: 550;
   color: var(--text-secondary);
@@ -236,7 +236,7 @@
   width: 100%;
   min-height: 52px;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: 0;
   border: 1px solid var(--border-color);
   background: var(--bg-primary);
   cursor: pointer;

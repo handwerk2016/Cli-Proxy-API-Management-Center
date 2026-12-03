@@ -134,8 +134,8 @@ describe('model rules workspace UI', () => {
   test('the header carries only title, telemetry and controls, with no subtitle', () => {
     const markup = renderWorkspace();
     const header = markup.slice(markup.indexOf('<header'), markup.indexOf('</header>'));
-    expect(header).toContain('<h1');
-    expect(header).toContain('OAuth Model Aliases');
+    const heading = header.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1];
+    expect(heading?.replace(/<[^>]+>/g, '')).toBe('OAuth Model Aliases');
     // The single paragraph left in the header is the mono telemetry line.
     expect(header.match(/<p\b/g)).toHaveLength(1);
     expect(header).toContain('5 mappings');

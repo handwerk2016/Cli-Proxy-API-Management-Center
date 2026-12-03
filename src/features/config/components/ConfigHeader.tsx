@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconRefreshCw } from '@/components/ui/icons';
 import type { HeaderMetaSegment } from '../uiState';
+import { SignalTitle } from '@/components/ui/SignalTitle';
 import styles from './ConfigHeader.module.scss';
 
 export type ConfigHeaderProps = {
@@ -37,7 +38,7 @@ export function ConfigHeader({
     <header className={styles.header}>
       <div className={styles.copy}>
         <h1 className={styles.title} data-reveal>
-          {t('config_management.title')}
+          <SignalTitle title={t('config_management.title')} />
         </h1>
         <p className={styles.meta} data-reveal>
           {meta.map((segment, index) => (
