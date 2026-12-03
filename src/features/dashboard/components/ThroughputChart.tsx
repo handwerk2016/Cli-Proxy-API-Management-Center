@@ -158,9 +158,7 @@ export function ThroughputChart({ traffic }: ThroughputChartProps) {
                     )}
                     {bucket.success > 0 && (
                       <span
-                        className={`${styles.segment} ${styles.segmentSuccess} ${
-                          bucket.failed > 0 ? styles.segmentSquareTop : ''
-                        }`}
+                        className={`${styles.segment} ${styles.segmentSuccess}`}
                         style={{ height: `${successHeight}%` }}
                       />
                     )}

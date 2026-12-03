@@ -53,17 +53,30 @@ describe('dashboard', () => {
     for (const tile of tiles) expect(tile).toMatch(/<\/strong><\/article>$/);
   });
 
+  test('the hero keeps the complete localized status headline and both shortcuts', async () => {
+    for (const language of ['en', 'ru', 'zh-CN']) {
+      await i18n.changeLanguage(language);
+      const html = renderPage(DashboardPage);
+      const headline = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
+      const verdict = i18n.t('dashboard.hero_verdict_offline');
+      expect(headline.replace(/<[^>]+>/g, '')).toBe(verdict + i18n.t('dashboard.hero_period'));
+      expect(headline).toContain(`>${verdict.split(/\s/u)[0]}</span>`);
+      const hero = sectionFrom(html, '<h1');
+      expect(hero).toMatch(/href="\/ai-providers"/);
+      expect(hero).toMatch(/href="\/logs"/);
+    }
+  });
+
   test('section headers are eyebrow + title, call-to-action cards are icon + title', async () => {
     await i18n.changeLanguage('en');
     const html = stripSvg(renderPage(DashboardPage));
+    const headings = [
+      ...html.matchAll(/<header[^>]*><span[^>]*>[^<]*<\/span><h2[^>]*>(.*?)<\/h2><\/header>/g),
+    ].map((match) => match[1].replace(/<[^>]+>/g, ''));
     for (const title of ['traffic_title', 'fleet_title', 'cta_title']) {
-      expect(html).toMatch(
-        new RegExp(
-          `<header[^>]*><span>[^<]*</span><h2>${i18n.t(`dashboard.${title}`)}</h2></header>`
-        )
-      );
+      expect(headings).toContain(i18n.t(`dashboard.${title}`));
     }
-    const ctas = sectionFrom(html, i18n.t('dashboard.cta_title')).match(/<a\b[\s\S]*?<\/a>/g) ?? [];
+    const ctas = html.slice(html.lastIndexOf('</header>')).match(/<a\b[\s\S]*?<\/a>/g) ?? [];
     expect(ctas).toHaveLength(6);
     for (const card of ctas) {
       expect(card).toMatch(

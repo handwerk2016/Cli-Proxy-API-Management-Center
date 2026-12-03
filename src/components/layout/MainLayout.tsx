@@ -271,8 +271,8 @@ const THEME_CARDS: Array<{
     key: 'auto',
     labelKey: 'theme.auto',
     colors: {
-      bg: 'linear-gradient(135deg, #ffffff 0 50%, #0e0f12 50% 100%)',
-      card: 'linear-gradient(135deg, #ffffff 0 50%, #16171b 50% 100%)',
+      bg: 'linear-gradient(135deg, #ffffff 0 50%, #000000 50% 100%)',
+      card: 'linear-gradient(135deg, #ffffff 0 50%, #121212 50% 100%)',
       border: '#bdbdbd',
       text: '#0e3f66',
       textMuted: 'linear-gradient(135deg, #c9c9c9 0 50%, #565865 50% 100%)',
@@ -304,11 +304,11 @@ const THEME_CARDS: Array<{
     key: 'dark',
     labelKey: 'theme.dark',
     colors: {
-      bg: '#0e0f12',
-      card: '#16171b',
-      border: '#2a2b32',
-      text: '#5fa8de',
-      textMuted: '#858794',
+      bg: '#000000',
+      card: '#121212',
+      border: '#333333',
+      text: '#66b3ff',
+      textMuted: '#999999',
     },
   },
 ];
