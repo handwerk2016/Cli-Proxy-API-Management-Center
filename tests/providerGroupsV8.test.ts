@@ -502,12 +502,17 @@ test.each(['create', 'edit', 'disable', 'delete'] as const)(
     const group = { name: 'compat', 'base-url': 'https://example.invalid', keys: [] };
     const b = backend('openai-compatibility', [group]);
     const [config] = await providersApi.getOpenAIProviders();
+    const strongTag = `"${'c'.repeat(64)}"`;
+    apiClient.getRaw = (async (url) => ({
+      data: await apiClient.get(url),
+      headers: { etag: `W/${strongTag}` },
+    })) as typeof apiClient.getRaw;
     const put = apiClient.put;
     let attempts = 0;
     apiClient.put = (async (url, data, options) => {
       attempts++;
       // The config changed after the read. An unconditional PUT would replace it.
-      if (options?.headers?.['If-Match'] === '"fixture"') throw new Error('412');
+      if (options?.headers?.['If-Match'] === strongTag) throw new Error('412');
       return put(url, data, options);
     }) as typeof put;
     const mutations = {

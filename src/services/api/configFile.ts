@@ -3,6 +3,7 @@
  */
 
 import { apiClient } from './client';
+import { normalizeConfigETag } from './configValue';
 
 async function fetchConfigYamlSnapshot() {
   const response = await apiClient.getRaw('/config.yaml', {
@@ -10,8 +11,7 @@ async function fetchConfigYamlSnapshot() {
     headers: { Accept: 'application/yaml, text/yaml, text/plain' },
   });
   const data: unknown = response.data;
-  const etag: unknown = response.headers?.etag;
-  const tag = typeof etag === 'string' ? etag : null;
+  const etag = normalizeConfigETag(response.headers?.etag);
   if (!(data instanceof ArrayBuffer)) throw new Error('Invalid config YAML response');
   const bytes = new Uint8Array(data);
   const encoding =
@@ -21,7 +21,7 @@ async function fetchConfigYamlSnapshot() {
         ? 'utf-16be'
         : 'utf-8';
   const yaml = new TextDecoder(encoding, { fatal: true, ignoreBOM: true }).decode(bytes);
-  return { yaml, etag: tag, encoding } as const;
+  return { yaml, etag, encoding } as const;
 }
 
 export const configFileApi = {
@@ -37,7 +37,8 @@ export const configFileApi = {
     encoding: 'utf-16le' | 'utf-16be' | 'utf-8' = 'utf-8'
   ): Promise<void> {
     // Require one strong entity tag, never an unconditional write or If-Match: *.
-    if (!etag || !/^"[^"\s]*"$/.test(etag)) throw new Error('Missing or invalid config ETag');
+    const tag = normalizeConfigETag(etag);
+    if (!tag) throw new Error('Missing or invalid config ETag');
     let body: string | ArrayBuffer = content;
     if (encoding !== 'utf-8') {
       // UTF-16 config files are identified by their BOM on the backend.
@@ -50,7 +51,7 @@ export const configFileApi = {
     }
     await apiClient.put('/config.yaml', body, {
       headers: {
-        'If-Match': etag,
+        'If-Match': tag,
         'Content-Type': 'application/yaml',
         Accept: 'application/json, text/plain, */*',
       },

@@ -291,8 +291,9 @@ describe('applying a routing plan', () => {
     expect(body['api-keys'].codex[0].keys[0].priority).toBe(0);
   });
 
-  for (const etag of [undefined, '"stale"']) {
-    test(`keeps applied credentials when config ETag is ${etag ?? 'missing'}`, async () => {
+  const staleTag = `"${'b'.repeat(64)}"`;
+  for (const etag of [undefined, `W/${staleTag}`]) {
+    test(`keeps applied credentials when config ETag is ${etag ? 'stale and weak' : 'missing'}`, async () => {
       const client = capturedClient();
       restores.push(spyOn(authFilesApi, 'patchFields').mockResolvedValue({}));
       restores.push(
@@ -311,7 +312,7 @@ describe('applying a routing plan', () => {
       expect(result.notAttempted).toEqual(['key:codex:0:0', 'settings']);
       if (etag) {
         expect(patch).toHaveBeenCalledTimes(1);
-        expect(patch.mock.calls[0][2]).toEqual({ headers: { 'If-Match': etag } });
+        expect(patch.mock.calls[0][2]).toEqual({ headers: { 'If-Match': staleTag } });
         expect(result.failed?.error).toBe(preconditionFailed);
       } else {
         expect(patch).not.toHaveBeenCalled();

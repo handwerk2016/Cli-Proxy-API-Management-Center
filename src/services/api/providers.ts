@@ -1,6 +1,6 @@
 import { useAuthStore } from '@/stores/useAuthStore';
 import { apiClient } from './client';
-import { guardConfigConnection } from './configValue';
+import { guardConfigConnection, normalizeConfigETag } from './configValue';
 import { isRecord } from '@/utils/helpers';
 import {
   normalizeApiKeyEntry,
@@ -620,8 +620,8 @@ const mutateProviderGroups = async (
   const client = apiClient.captureConnection();
   const response = await client.getRaw('/config');
   assertConnection();
-  const etag: unknown = response.headers.etag;
-  if (typeof etag !== 'string' || !etag) throw conflict();
+  const etag = normalizeConfigETag(response.headers.etag);
+  if (!etag) throw conflict();
   const groups = change(readProviderGroups(response.data, family));
   await putGroups(family, groups, etag, client);
   assertConnection();

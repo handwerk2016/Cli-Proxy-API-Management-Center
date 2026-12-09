@@ -21,6 +21,7 @@ const mock = (
   return spy;
 };
 const etag = '"fixture-version"';
+const configHashTag = `"${'a'.repeat(64)}"`;
 const conditional = { headers: { 'If-Match': etag } };
 const snapshot = (oauth: Record<string, unknown> = {}) => ({ data: { oauth }, headers: { etag } });
 const mockConfigRead = (response: unknown = snapshot()) => {
@@ -282,13 +283,13 @@ describe('v8 management API contracts', () => {
       }
     }
     const put = mock('put');
-    const raw = mockConfigRead({ data: {}, headers: { etag } });
+    const raw = mockConfigRead({ data: {}, headers: { etag: `W/${configHashTag}` } });
     await authFilesApi.saveOauthModelAlias('codex', [{ name: 'a', alias: 'b' }]);
     expect(raw).toHaveBeenCalledWith('/config');
     expect(put).toHaveBeenCalledWith(
       '/config/oauth/model-alias',
       { codex: [{ name: 'a', alias: 'b' }] },
-      conditional
+      { headers: { 'If-Match': configHashTag } }
     );
     raw.mockRejectedValue({ status: 404, apiCode: 'not_found' });
     await expect(authFilesApi.deleteOauthModelAlias('codex')).rejects.toMatchObject({
@@ -373,7 +374,7 @@ describe('v8 management API contracts', () => {
     });
   });
 
-  test.each([null, '', '*', 'W/"weak"'])(
+  test.each([null, '', '*', 'W/"weak"', `W/${configHashTag}, *`])(
     'YAML replacement refuses unsafe validator %j',
     async (etag) => {
       const put = mock('put');
@@ -381,6 +382,18 @@ describe('v8 management API contracts', () => {
       expect(put).not.toHaveBeenCalled();
     }
   );
+
+  test('YAML snapshots use the same config hash with or without proxy weakening', async () => {
+    const data = new TextEncoder().encode('port: 3').buffer;
+    const raw = mock('getRaw', { data, headers: { etag: `W/${configHashTag}` } });
+    const snapshot = await configFileApi.fetchConfigYamlSnapshot();
+    expect(snapshot.etag).toBe(configHashTag);
+    raw.mockResolvedValue({ data, headers: { etag: configHashTag } } as never);
+    expect(await configFileApi.fetchConfigYamlSnapshot()).toEqual(snapshot);
+    const put = mock('put');
+    await configFileApi.saveConfigYaml(snapshot.yaml, snapshot.etag);
+    expect(put.mock.calls[0]?.[2]?.headers?.['If-Match']).toBe(configHashTag);
+  });
 
   test('operational routes and YAML retain business payloads, config booleans are unwrapped', async () => {
     const get = mock('get');

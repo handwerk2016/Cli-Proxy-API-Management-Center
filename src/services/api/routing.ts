@@ -9,7 +9,7 @@
 
 import { apiClient } from './client';
 import { authFilesApi } from './authFiles';
-import { guardConfigConnection } from './configValue';
+import { guardConfigConnection, normalizeConfigETag } from './configValue';
 import type { AuthFileItem } from '@/types/authFile';
 import {
   ROUTING_COMPAT_FAMILY,
@@ -531,8 +531,8 @@ export const routingApi = {
       assertConnection();
       const patch = buildRoutingConfigPatch(latest, board, plan);
       if (patch) {
-        const etag: unknown = headers.etag;
-        if (typeof etag !== 'string' || !etag.trim()) throw new RoutingConflictError();
+        const etag = normalizeConfigETag(headers.etag);
+        if (!etag) throw new RoutingConflictError();
         await client.patch('/config', patch, { headers: { 'If-Match': etag } });
       }
       result.applied.push(...configTargets);
