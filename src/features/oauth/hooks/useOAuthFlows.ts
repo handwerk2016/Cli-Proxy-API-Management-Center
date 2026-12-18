@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore, useConfigStore, useNotificationStore } from '@/stores';
 import { oauthApi, pluginsApi } from '@/services/api';
-import { getErrorMessage, isRecord } from '@/utils/helpers';
+import { getErrorMessage } from '@/utils/helpers';
 import { notifyAuthFilesChanged } from '@/features/authFiles/authFilesEvents';
 import { createOAuthAttempts, type OAuthAttempt } from '../oauthAttempts';
 import { validateDevinCallback } from '../devinOAuth';
-import { resolveCallbackUrl } from '../callbackUrl';
+import { callbackErrorKey, resolveCallbackUrl } from '../callbackUrl';
 import { isInvalidProxyUrlError, planLoginProxy } from '../loginProxy';
 import {
   buildPluginOAuthProviderCards,
@@ -49,11 +49,6 @@ const POLL_INTERVAL_MS = 3000;
 
 const getAuthKey = (provider: string, suffix: string) =>
   `auth_login.${provider.replace('-', '_')}_${suffix}`;
-
-function getErrorStatus(error: unknown): number | undefined {
-  if (!isRecord(error)) return undefined;
-  return typeof error.status === 'number' ? error.status : undefined;
-}
 
 /** 已启用且声明 OAuth 能力的插件 → 追加到内置提供商之后。 */
 export function usePluginOAuthProviders(apiBase: string) {
@@ -416,14 +411,8 @@ export function useOAuthFlows({ providerCards, isFocused }: UseOAuthFlowsOptions
       }
     } catch (err: unknown) {
       if (!attempt.isCurrent()) return;
-      const status = getErrorStatus(err);
-      const message = getErrorMessage(err);
-      const errorMessage =
-        status === 404
-          ? t('auth_login.oauth_callback_upgrade_hint', {
-              defaultValue: 'Please update CLI Proxy API or check the connection.',
-            })
-          : message || undefined;
+      const key = callbackErrorKey(err);
+      const errorMessage = key ? t(key) : getErrorMessage(err);
       updateProviderState(provider, {
         callbackSubmitting: false,
         callbackStatus: 'error',

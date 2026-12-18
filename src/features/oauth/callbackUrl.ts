@@ -5,6 +5,15 @@
  * 拼回固定的回环地址。其余提供商原样提交（Devin 另有严格校验，见 devinOAuth.ts）。
  */
 
+import { isRecord } from '@/utils/helpers';
+
+export function callbackErrorKey(error: unknown) {
+  if (!isRecord(error) || error.status !== 404) return undefined;
+  return error.apiCode === 'unknown or expired state'
+    ? 'auth_login.oauth_callback_session_missing'
+    : 'auth_login.oauth_callback_not_found';
+}
+
 export const XAI_CALLBACK_URL = 'http://127.0.0.1:56121/callback';
 
 // 只认 http(s)：`code: xyz` 这类页面展示文本也能被 URL 解析（`code:` 是合法 scheme）。

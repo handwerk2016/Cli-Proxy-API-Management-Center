@@ -18,7 +18,7 @@ import {
 } from '@/features/oauth/components/OAuthFlowDialog';
 import { VertexImportDialog } from '@/features/oauth/components/VertexImportDialog';
 import type { ProviderFlowState } from '@/features/oauth/hooks/useOAuthFlows';
-import { resolveCallbackUrl, XAI_CALLBACK_URL } from '@/features/oauth/callbackUrl';
+import { callbackErrorKey, resolveCallbackUrl, XAI_CALLBACK_URL } from '@/features/oauth/callbackUrl';
 import { resolveFlowView, splitAuthUrl } from '@/features/oauth/flowView';
 import { buildPluginOAuthProviderCards, OAUTH_PROVIDERS } from '@/features/oauth/providers';
 import { getTypeColor } from '@/features/authFiles/constants';
@@ -58,6 +58,16 @@ describe('OAuth dialog view resolution', () => {
 });
 
 describe('manual callback input', () => {
+  test('distinguishes a missing OAuth session from a generic callback 404', () => {
+    const session = { status: 404, apiCode: 'unknown or expired state' };
+    expect(callbackErrorKey(session)).toBe('auth_login.oauth_callback_session_missing');
+    expect(callbackErrorKey({ status: 404, message: '<html>Not Found</html>' })).toBe(
+      'auth_login.oauth_callback_not_found'
+    );
+    expect(callbackErrorKey({ ...session, status: 409 })).toBeUndefined();
+    expect(callbackErrorKey(new Error('Network error'))).toBeUndefined();
+  });
+
   test('submits non-xAI input verbatim (trimmed)', () => {
     expect(resolveCallbackUrl('codex', '  http://localhost:1455/auth/callback?code=c  ')).toBe(
       'http://localhost:1455/auth/callback?code=c'
