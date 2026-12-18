@@ -89,6 +89,14 @@ describe('dashboard', () => {
 });
 
 describe('system page', () => {
+  test('keeps the accented first word and the full localized system heading', async () => {
+    await i18n.changeLanguage('en');
+    const title = i18n.t('system_info.title');
+    const headline = renderPage(SystemPage).match(/<h1>(.*?)<\/h1>/)?.[1] ?? '';
+    expect(headline.replace(/<[^>]+>/g, '')).toBe(title);
+    expect(headline).toContain('>' + title.split(' ')[0] + '</span>');
+  });
+
   test('the models card explains its two buttons in an InfoTip and a tooltip', async () => {
     await i18n.changeLanguage('en');
     const html = renderPage(SystemPage);
@@ -115,11 +123,13 @@ describe('system page', () => {
     const cards = quickLinks.match(/<a href="https:[\s\S]*?<\/a>/g) ?? [];
     expect(cards).toHaveLength(3);
     for (const card of cards) {
-      // Icon, then a content block holding only the title line.
-      expect(card).toMatch(/<div[^>]*><svg\/><\/div><div><div>[^<]+<svg\/><\/div><\/div><\/a>$/);
+      // Icon, then the title, then the external-link affordance: nothing else.
+      expect(card).toMatch(
+        /^<a href="https:[^"]*"[^>]*><span><svg\/><\/span><span>[^<]+<\/span><span aria-hidden="true"><svg\/><\/span><\/a>$/
+      );
     }
     // The title row directly precedes the links: no description paragraph between them.
-    expect(quickLinks).toMatch(/^[^<]*<\/div><\/div><div><a href=/);
+    expect(quickLinks).toMatch(/^[^<]*<\/h2><\/header><div><a href=/);
     expect(html).toMatch(new RegExp(`<p[^>]*>${i18n.t('system_info.clear_login_desc')}</p>`));
   });
 });
